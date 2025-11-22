@@ -255,7 +255,8 @@ class SparkServiceProvider extends ServiceProvider
     protected function registerInterventionService()
     {
         $this->app->bind(ImageManager::class, function () {
-            return new ImageManager(['driver' => 'gd']);
+            // Intervention Image 3.x requires Driver instance
+            return new ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
         });
     }
 
